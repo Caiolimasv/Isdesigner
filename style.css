@@ -139,7 +139,7 @@ button { cursor: pointer; }
 
 /*   10. ORCAMENTO  */
 
-.orcamento { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; background: #ffe10061; }
+.orcamento { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; background: #FC7EE7; }
 .orcamento :focus-visible { outline-color: var(--azul); }
 form label, legend { display: block; font-weight: 600; }
 #form-orcamento { display: grid; gap: 1.25rem; margin-top: 2rem; }
