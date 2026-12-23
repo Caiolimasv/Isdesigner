@@ -1,0 +1,197 @@
+
+/*   01. VARIAVEIS E ESTILOS GERAIS */
+
+:root {
+  --papel: #f3f5f6;
+  --tinta: #17134a;
+  --azul: #2430c9;
+  --ciano: #00aeef;
+  --magenta: #ec008c;
+  --amarelo: #ffe100;
+  --linha: #c9ced8;
+  --titulo: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --texto: "Instrument Sans", system-ui, sans-serif;
+  --margem: clamp(1.25rem, 5vw, 5rem);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { background: var(--papel); color: var(--tinta); font: 400 1.0625rem/1.6 var(--texto); }
+h1, h2, h3, dt { font-family: var(--titulo); line-height: 1.05; }
+h2 { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; font-stretch: 80%; letter-spacing: -.01em; }
+h3 { font-size: 1.5rem; font-weight: 700; }
+a { color: inherit; }
+p { max-width: 62ch; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; }
+.pular { position: absolute; left: -999px; }
+.pular:focus { left: 1rem; top: 1rem; z-index: 50; background: var(--amarelo); padding: .5rem 1rem; }
+
+/*   02. CABECALHO E NAVEGACAO */
+
+.Logoisabella { width: 60px; height: 60px; max-width: 100%; border-radius: 50%; overflow: hidden;}
+.Logoisabella img { width: 100%; height: 100%; transform: scale(1.5);  }
+.topo {position: sticky; top: 0; z-index: 20;display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .9rem var(--margem); background: var(--papel); border-bottom: 1px solid var(--linha);}
+.marca { font: 800 1.35rem var(--titulo); text-decoration: none; }
+#menu { display: flex; align-items: center; gap: 2rem; }
+#menu a:not(.botao) { text-decoration: none; }
+#menu a:not(.botao):hover {text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 3px; text-underline-offset: 6px;}
+.menu-btn { display: none; background: none; border: 2px solid var(--tinta); padding: .35rem .9rem; }
+
+/*   03. BOTOES */
+
+.botao {display: inline-block; text-decoration: none; font-weight: 600; background: var(--azul); color: #fff; border: 2px solid var(--azul); padding: .85rem 1.6rem; transition: background .2s, box-shadow .2s;}
+.botao:hover { box-shadow: 5px 5px 0 var(--amarelo); }
+.botao.vazado { background: transparent; color: var(--azul); }
+.botao.pequeno { padding: .45rem 1rem; }
+
+/*   04. HERO  */
+
+.hero { padding: clamp(3rem, 9vh, 7rem) var(--margem) 0; }
+.registro { display: grid; isolation: isolate; font-size: clamp(2.6rem, 11.5vw, 11rem); font-weight: 800; font-stretch: 75%; line-height: .9; letter-spacing: -.015em; --x: 0px; --y: 0px;}
+.chapa { grid-area: 1 / 1; mix-blend-mode: multiply; transition: transform .25s ease-out; }
+.ciano { color: var(--ciano); transform: translate(var(--x), var(--y)); animation: entra-c 1.4s cubic-bezier(.2,.8,.2,1); }
+.magenta { color: var(--magenta); transform: translate(calc(var(--x) * -1), 0); animation: entra-m 1.4s cubic-bezier(.2,.8,.2,1); }
+.amarelo { color: var(--amarelo); transform: translate(0, calc(var(--y) * -1)); animation: entra-y 1.4s cubic-bezier(.2,.8,.2,1); }
+@keyframes entra-c { from { transform: translate(-28px, -12px); } }
+@keyframes entra-m { from { transform: translate(28px, 6px); } }
+@keyframes entra-y { from { transform: translate(0, 24px); } }
+.hero-base { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1.5rem; margin: 3rem 0; }
+.hero-base p { font-size: 1.25rem; max-width: 36ch; }
+.acoes { display: flex; flex-wrap: wrap; gap: 1rem; }
+.barra-cor { display: flex; height: 26px; margin: 0 calc(var(--margem) * -1); }
+.barra-cor i { flex: 1; background: var(--ciano); }
+.barra-cor i:nth-child(2) { background: var(--magenta); }
+.barra-cor i:nth-child(3) { background: var(--amarelo); }
+.barra-cor i:nth-child(4) { background: var(--tinta); }
+.barra-cor i:nth-child(5) { background: #e30613; }
+.barra-cor i:nth-child(6) { background: #009a44; }
+.barra-cor i:nth-child(7) { background: var(--azul); }
+
+/*   05. SECOES E GALERIA DE PROJETOS */
+
+.secao { padding: clamp(4rem, 10vw, 8rem) var(--margem); }
+.cabecalho { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2.5rem; }
+.filtros { display: flex; flex-wrap: wrap; gap: .5rem; }
+.filtros button { background: none; border: 1px solid var(--tinta); border-radius: 99px; padding: .4rem 1rem; }
+.filtros button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+
+/* Dois cards de largura igual, mesmo quando um filtro deixa so um visivel. */
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%,450px),1fr)); gap: 1.5rem; align-items: stretch; width: 100%; }
+.peca { display: flex; flex-direction: column; min-width: 0; width: 100%; height: 100%; background: none; border: 0; text-align: left; cursor: pointer;}
+.peca[hidden] { display: none; }
+.peca .arte { display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #fff;}
+.peca .arte img, .peca .arte svg { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .4s ease;}
+.peca strong { display: block; font: 700 1.35rem var(--titulo); margin-top: .8rem; }
+.peca small { display: block; font-size: .95rem; }
+
+/*   06. AJUSTES INDIVIDUAIS DOS PROJETOS
+   Cada card recebe data-projeto pelo script.js.
+   zoom: 1 = normal; 1.3 é 30% maior.
+   x: positivo move para direita; y: positivo move para baixo.
+   fit: cover preenche e corta; contain mostra tudo.
+   Estes ajustes tambem valem para a miniatura do modal (modelo).
+*/
+
+.peca, #modal-arte { --zoom-projeto: 1; --x-projeto: 0px; --y-projeto: 0px; --fit-projeto: cover;}
+.peca .arte img, #modal-arte .arte img { object-fit: var(--fit-projeto); transform: translate(var(--x-projeto), var(--y-projeto)) scale(var(--zoom-projeto));}
+
+/* Ao passar o mouse, mantem o enquadramento individual. */
+.peca:hover .arte img { filter: brightness(1.05); }
+.peca:hover .arte svg { transform: scale(1.05); }
+
+/* Capixabor: edite os valores abaixo */
+.peca[data-projeto="capixabor"], #modal-arte[data-projeto="capixabor"] { --zoom-projeto: 1; --x-projeto: 0px; --y-projeto: 0px; --fit-projeto: cover;}
+
+/* Movimento Studio: primeira ocorrencia */
+.peca[data-projeto="movimento-studio-1"], #modal-arte[data-projeto="movimento-studio-1"] { --zoom-projeto: 1; --x-projeto: 0px; --y-projeto: 0px; --fit-projeto: cover;}
+
+/* Movimento Studio: segunda ocorrencia */
+.peca[data-projeto="movimento-studio-2"], #modal-arte[data-projeto="movimento-studio-2"] { --zoom-projeto: 1; --x-projeto: 0px; --y-projeto: 0px; --fit-projeto: cover;}
+
+/*   07. SERVICOS */
+
+.escura { background: var(--tinta); color: #fff; }
+.servicos { margin-top: 3rem; }
+.servicos div { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding: 2rem 0; border-top: 1px solid #ffffff40; }
+.servicos dt { font-size: clamp(1.6rem, 3.5vw, 2.8rem); font-weight: 700; font-stretch: 85%; }
+.servicos div:hover dt { color: var(--amarelo); }
+
+/*   08. PROCESSO */
+
+.processo { list-style: none; counter-reset: etapa; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 3rem; }
+.processo li { counter-increment: etapa; border-top: 6px solid var(--ciano); padding-top: 1rem; }
+.processo li:nth-child(2) { border-color: var(--magenta); }
+.processo li:nth-child(3) { border-color: var(--amarelo); }
+.processo li:nth-child(4) { border-color: var(--tinta); }
+.processo li::before { content: counter(etapa); display: block; font: 800 3.5rem/1 var(--titulo); margin-bottom: .5rem; }
+
+/*   09. SOBRE E FOTO */
+
+.sobre { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; border-top: 1px solid var(--linha); }
+.sobre p { margin-bottom: 1.2rem; }
+.sobre .grande { font: 600 clamp(1.5rem, 2.8vw, 2.2rem)/1.25 var(--titulo); }
+.sobre > div:first-child { display: flex; flex-direction: column; align-items: center; }
+.sobre h2 { text-align: center; }
+.Foto { width: 350px; height: 350px; max-width: 100%; margin-top: 2rem; border-radius: 50%; overflow: hidden; }
+.Foto img { width: 100%; height: 100%; object-fit: cover; object-position: center; transform: scale(2.6) translateX(40px); display: block; }
+
+/*   10. ORCAMENTO  */
+
+.orcamento { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; background: #ffe10061; }
+.orcamento :focus-visible { outline-color: var(--azul); }
+form label, legend { display: block; font-weight: 600; }
+#form-orcamento { display: grid; gap: 1.25rem; margin-top: 2rem; }
+input:not([type=checkbox]), select, textarea { display: block; width: 100%; margin-top: .35rem; padding: .75rem; background: #fff; border: 2px solid var(--tinta); border-radius: 0; font-weight: 400;}
+fieldset { border: 0; }
+.opcao { display: inline-flex; align-items: center; gap: .5rem; background: #fff; border: 2px solid var(--tinta); padding: .45rem .9rem; margin: .5rem .4rem 0 0; font-weight: 500; }
+.opcao:has(:checked) { background: var(--tinta); color: #fff; }
+.aviso { color: #9d0010; font-weight: 600; }
+.aviso:empty { display: none; }
+.previa { position: sticky; top: 6rem; align-self: start; background: #fff; padding: 1.5rem; }
+.balao { white-space: pre-wrap; overflow-wrap: anywhere; background: #dcf8c6; padding: 1rem; margin-top: 1rem; border-radius: 12px 12px 2px 12px; }
+
+/*   11. RODAPE, WHATSAPP E MODAL */
+
+.rodape { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; padding: 2rem var(--margem) 6rem; border-top: 1px solid rgba(255, 255, 255, 0.15);}
+
+/* COPYRIGHT */
+.rodape-copy p { margin: 0; font-size: 20px; opacity: 0.75; color: black; font-weight: 500}
+
+/* CONTATOS */
+.rodape-contatos {display: flex; align-items: center; flex-wrap: wrap; gap: 24px;}
+
+/* LINKS */
+.rodape-contatos a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; color: inherit; text-decoration: none; font-size: 20px; font-weight: 500; transition: opacity 0.3s ease;}
+
+/* ÍCONES */
+.rodape-contatos img { width: 22px; height: 22px; object-fit: contain; display: block; flex-shrink: 0;}
+
+/* efeito */
+.rodape-contatos a:hover { opacity: 0.65;}
+
+@media (max-width: 768px) {.rodape { flex-direction: column;justify-content: center; text-align: center; gap: 20px; padding: 2rem var(--margem) 5rem;}.rodape-contatos {justify-content: center; gap: 16px;}}
+
+.zap { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 30; display: flex; align-items: center; justify-content: center; gap: 8px; background: #0b7a3b; color: #fff; font-size: 20px; font-weight: 600; text-decoration: none; padding: 15px 25px; border-radius: 99px; transition: all 0.3s ease;}
+.zap img { width: 25px; height: 25px; object-fit: contain; display: block; flex-shrink: 0; margin-left: 5px;}
+.zap:hover { background: #096b34; transform: translateY(-3px);}
+dialog { margin: auto; width: min(720px, 92vw); max-height: 90vh; padding: 1.5rem; border: 0; background: var(--papel); color: var(--tinta); }
+dialog::backdrop { background: #17134ad9; }
+dialog h3 { margin: 1.25rem 0 .5rem; }
+dialog .botao { margin-top: 1.25rem; }
+.fechar { display: block; margin: 0 0 1rem auto; background: none; border: 2px solid var(--tinta); padding: .25rem .8rem; }
+#modal-arte .arte { display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #fff; }
+#modal-arte .arte img, #modal-arte .arte svg { display: block; width: 100%; height: 100%; object-fit: var(--fit-projeto); }
+/* exibição de Mockups ao clicar na img do projeto */
+.galeria-mockups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; max-width: 700px; margin: 0 auto;}
+.mockup-item { width: 100%; overflow: hidden; border-radius: 12px; background: #f5f5f5; aspect-ratio: 4/3;}
+.mockup-item img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; transition: transform 0.3s ease;}
+.mockup-item:hover img {transform: scale(1.05);}
+@media (max-width: 768px) {.galeria-mockups {grid-template-columns: 1fr; gap: 12px;}}
+
+/*   12. RESPONSIVIDADE */
+
+@media (max-width: 900px) { .menu-btn { display: block; } #menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; padding: 1.5rem var(--margem); background: var(--papel); border-bottom: 2px solid var(--tinta); }#menu.aberto { display: flex; } .processo { grid-template-columns: 1fr 1fr; } .sobre, .orcamento { grid-template-columns: 1fr; } .previa { position: static; } .Foto { width: 280px; height: 280px; margin: 2rem auto 0; }}
+@media (max-width: 640px) { .galeria { grid-template-columns: 1fr; } .servicos div, .processo { grid-template-columns: 1fr; } .Foto { width: 220px; height: 220px; margin: 2rem auto 0; }}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; }}
