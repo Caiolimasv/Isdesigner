@@ -1,6 +1,6 @@
 const CONFIG = {
   nome: "Isabella Flegler",
-  whatsapp: "5527999701586",
+  whatsapp: "5527999822258",
   email: "isdesignerr9@gmail.com",
   instagram: "https://instagram.com/@isdesignerr_",
 };
